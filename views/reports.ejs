@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Performance Report</title>
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/report.css">
+</head>
+<body>
+     
+    <% if (typeof role !== "undefined" && role === "Director") { %>
+        <%- include("partials/directorSidebar") %>
+    <% } else if (typeof role !== "undefined" && role === "Manager") { %>
+        <%- include("partials/directorSidebar") %>
+    <% } %>
+
+    <main class="report-container">
+
+        <header class="report-header">
+            <div>
+                <h1>Company Performance Report</h1>
+                <p>View business performance and download reports</p>
+            </div>
+
+            <form action="/reports/pdf" method="POST">
+                <button type="submit" class="download-btn">
+                    Download Report
+                </button>
+            </form>
+        </header>
+
+        <section class="report-cards">
+
+            <div class="report-card">
+                <h3>Total Sales</h3>
+                <p>UGX <%= totalSales || 0 %></p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Inventory Value</h3>
+                <p>UGX <%= inventoryValue || 0 %></p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Procurement Value</h3>
+                <p>UGX <%= procurementValue || 0 %></p>
+            </div>
+
+        </section>
+
+        <section class="report-table-section">
+
+            <h2>Report Summary</h2>
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Performance Metric</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Total Sales</td>
+                        <td>UGX <%= totalSales || 0 %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Inventory Value</td>
+                        <td>UGX <%= inventoryValue || 0 %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Procurement Value</td>
+                        <td>UGX <%= procurementValue || 0 %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Top Selling Category</td>
+                        <td><%= topCategory || "No data available" %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Top Selling Product</td>
+                        <td><%= topProduct || "No data available" %></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+        <form action="/reports/pdf" method="POST">
+    <button type="submit" class="download-btn">
+        Download Report
+    </button>
+</form>
+
+    </main>
+
+<script src="/js/sidebar.js"></script>
+</body>
+</html>

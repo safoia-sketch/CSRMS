@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Director Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+     <link rel="stylesheet" href="/css/sidebar.css">
+</head>
+<body>
+<%- include('partials/directorSidebar') %>
+<div class="page-content">
+<header class="header">
+    <div class="upper1">
+        <h1>Director Dashboard</h1>
+    </div>
+
+    <div class="upper2">
+        <p>DATE: <span id="Date"></span></p>
+    </div>
+</header>
+
+<main class="main">
+
+    <div class="cards">
+        <a class="card" href="#sales">
+            <h2>Total Company Sales</h2>
+            <p>UGX <%= totalSales %></p>
+        </a>
+
+        <a class="card" href="#inventory">
+            <h2>Total Inventory Value</h2>
+            <p>UGX <%= inventoryValue %></p>
+        </a>
+
+        <a class="card" href="#procurement">
+            <h2>Procurement Summary</h2>
+            <p>UGX <%= procurementTotal %></p>
+        </a>
+    </div>
+
+    <section class="cards_content">
+        <section id="sales">
+            <h2>Company Sales</h2>
+            <p>Total company sales: UGX <%= totalSales %></p>
+        </section>
+
+        <section id="inventory">
+            <h2>Total Inventory Value</h2>
+            <p>Total inventory value: UGX <%= inventoryValue %></p>
+        </section>
+
+        <section id="procurement">
+            <h2>Procurement Summary</h2>
+            <p>Total procurement value: UGX <%= procurementTotal %></p>
+        </section>
+    </section>
+
+</main>
+</div>
+<script src="/js/sidebar.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

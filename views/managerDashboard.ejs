@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/sidebar.css">
+</head>
+<body>
+<%- include('partials/managerSidebar') %>
+<div class="page-content">
+<header class="header">
+  <div class="upper1">
+    <h1>Manager Dashboard</h1>
+  </div>
+
+  <div class="upper2">
+    <p>DATE: <span id="Date"></span></p>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="cards">
+
+    <a class="card" href="#sales">
+      <h2>Today Sales</h2>
+      <p>UGX <%= todaySales %></p>
+    </a>
+
+    <a class="card" href="#inventory">
+      <h2>Total Products</h2>
+      <p><%= inventorySummary.total_products %></p>
+    </a>
+
+    <a class="card" href="#stock">
+      <h2>Total Stock</h2>
+      <p><%= inventorySummary.total_stock %></p>
+    </a>
+
+    <a class="card" href="#low-stock">
+      <h2>Low Stock Alerts</h2>
+      <p><%= lowStockProducts.length %></p>
+    </a>
+
+  </div>
+
+  <section class="cards_content">
+
+    <section id="sales">
+      <h2>Today Sales</h2>
+      <p>Total sales today: UGX <%= todaySales %></p>
+    </section>
+
+    <section id="inventory">
+      <h2>Inventory Summary</h2>
+      <p>Total products: <%= inventorySummary.total_products %></p>
+      <p>Total stock quantity: <%= inventorySummary.total_stock %></p>
+    </section>
+
+    <section id="low-stock">
+      <h2>Low Stock Products</h2>
+
+      <table border="1">
+        <tr>
+          <th>Product</th>
+          <th>Current Stock</th>
+          <th>Reorder Level</th>
+        </tr>
+
+        <% lowStockProducts.forEach(product => { %>
+          <tr>
+            <td><%= product.product_name %></td>
+            <td><%= product.quantity_available %></td>
+            <td><%= product.reorder_level %></td>
+          </tr>
+        <% }) %>
+      </table>
+    </section>
+
+    <section id="cashier">
+      <h2>Sales Agents Summary</h2>
+
+      <table border="1">
+        <tr>
+          <th>Sales Agents</th>
+          <th>Transactions</th>
+          <th>Total Sales</th>
+        </tr>
+
+        <% cashierSales.forEach(cashier => { %>
+          <tr>
+            <td>All Sales Agents</td>
+            <td><%= cashier.total_transactions %></td>
+            <td>UGX <%= cashier.total_sales %></td>
+          </tr>
+        <% }) %>
+      </table>
+    </section>
+
+  </section>
+
+</main>
+</div>
+<script src="/js/sidebar.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Agent Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
+</head>
+<body>
+<%- include('partials/salesSidebar') %>
+<div class="page-content">
+<header class="header">
+    <div class="upper1">
+        <h1>Sales Agent Dashboard</h1>
+    </div>
+
+    <div class="upper2">
+        <p>DATE: <span id="Date"></span></p>
+    </div>
+
+    <div class="upper3">
+        <input
+            type="search"
+            id="search"
+            placeholder="Search products, sales, inventory..."
+        >
+        <button>🔍</button>
+    </div>
+</header>
+
+<main class="main">
+
+    <div class="cards">
+        <a class="card" href="#sales">
+            <h2>Daily Sales</h2>
+            <p>UGX <%= dailySales %></p>
+        </a>
+
+        <a class="card" href="#quick">
+            <h2>Quick Sales Access</h2>
+            <p><%= availableProducts %> products available</p>
+        </a>
+    </div>
+
+    <section class="cards_content">
+        <section id="sales">
+            <h2>Daily Sales</h2>
+            <p>Your daily sales today: UGX <%= dailySales %></p>
+        </section>
+
+        <section id="quick">
+            <h2>Quick Sales Access</h2>
+            <p>Available products: <%= availableProducts %></p>
+            <a href="/sales">Go to Sales Page</a>
+        </section>
+    </section>
+
+</main>
+</div>
+<script src="/js/dashboard.js"></script>
+<script src="/js/sidebar.js"></script>
+</body>
+</html>

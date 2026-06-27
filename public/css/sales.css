@@ -1,0 +1,163 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+}
+
+.sales-container {
+    margin-left: 240px;
+    padding: 24px;
+}
+
+.sales-header {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sales-header h1 {
+    margin: 0;
+}
+
+.sales-header p {
+    margin: 6px 0 0;
+    color: #666;
+}
+
+.sales-header input {
+    width: 300px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.sales-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.products-box,
+.cart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.products-box h2,
+.cart-box h2 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap;
+}
+
+button {
+    border: none;
+    padding: 8px 12px;
+    background: #333;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #555;
+}
+
+.payment-box {
+    margin-top: 20px;
+}
+
+.payment-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.process-btn {
+    width: 100%;
+    padding: 12px;
+    background: #111827;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .sales-container {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .sales-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sales-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sales-header input {
+        width: 100%;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .sales-container {
+        padding: 12px;
+    }
+
+    .sales-header {
+        padding: 16px;
+    }
+
+    .products-box,
+    .cart-box {
+        padding: 14px;
+    }
+
+    .sales-header h1 {
+        font-size: 24px;
+    }
+
+    table {
+        min-width: 480px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    button {
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+}

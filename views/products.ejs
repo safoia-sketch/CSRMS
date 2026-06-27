@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+<body>
+<%- include('partials/managerSidebar') %>
+<div class="page-content">
+<header class="header">
+    <div class="upper1">
+        <h1>Products</h1>
+    </div>
+
+    <div class="upper2">
+        <input type="search" id="search" placeholder="Search products...">
+        <button>🔍</button>
+    </div>
+</header>
+
+<main>
+
+    <div class="feature-buttons">
+        <button onclick="showSection('create')">CREATE</button>
+        <button onclick="showSection('view')">VIEW PRODUCTS</button>
+        <button onclick="showSection('edit')">EDIT / UPDATE</button>
+    </div>
+
+    <div class="features">
+
+        <!-- CREATE PRODUCT -->
+        <div id="create" class="section">
+            <h2>Create Product</h2>
+
+            <form action="/products/create" method="POST">
+
+                <label>Category</label><br>
+                <select name="category_id" required>
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category.category_id %>">
+                            <%= category.category_name %>
+                        </option>
+                    <% }) %>
+                </select><br><br>
+
+                <label>Product Name</label><br>
+                <input type="text" name="product_name" required><br><br>
+
+                <label>Description</label><br>
+                <input type="text" name="description"><br><br>
+
+                <label>Cost Price</label><br>
+                <input type="number" step="0.01" name="cost_price" required><br><br>
+
+                <label>Selling Price</label><br>
+                <input type="number" step="0.01" name="selling_price" required><br><br>
+
+                <label>Quantity Available</label><br>
+                <input type="number" name="quantity_available" required><br><br>
+
+                <label>Reorder Level</label><br>
+                <input type="number" name="reorder_level" required><br><br>
+
+                <label>Status</label><br>
+                <select name="status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select><br><br>
+
+                <button type="submit">Create Product</button>
+            </form>
+        </div>
+
+        <!-- VIEW PRODUCTS -->
+        <div id="view" class="section">
+            <h2>Products List</h2>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Cost Price</th>
+                        <th>Selling Price</th>
+                        <th>Quantity</th>
+                        <th>Reorder Level</th>
+                        <th>Status</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% products.forEach(product => { %>
+                        <tr>
+                            <td><%= product.product_id %></td>
+                            <td><%= product.category_name %></td>
+                            <td><%= product.product_name %></td>
+                            <td><%= product.description %></td>
+                            <td><%= product.cost_price %></td>
+                            <td><%= product.selling_price %></td>
+                            <td><%= product.quantity_available %></td>
+                            <td><%= product.reorder_level %></td>
+                            <td><%= product.status %></td>
+
+                            <td>
+                                <a href="/products/edit/<%= product.product_id %>">Edit</a>
+                            </td>
+
+                            <td>
+                                <form action="/products/delete/<%= product.product_id %>" method="POST">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EDIT PRODUCT -->
+        <div id="edit" class="section">
+            <h2>Edit Product</h2>
+
+            <% if (editProduct) { %>
+
+                <form action="/products/update/<%= editProduct.product_id %>" method="POST">
+
+                    <label>Category</label><br>
+                    <select name="category_id">
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category.category_id %>"
+                                <%= editProduct.category_id === category.category_id ? 'selected' : '' %>>
+                                <%= category.category_name %>
+                            </option>
+                        <% }) %>
+                    </select><br><br>
+
+                    <label>Product Name</label><br>
+                    <input type="text" name="product_name" value="<%= editProduct.product_name %>" required><br><br>
+
+                    <label>Description</label><br>
+                    <input type="text" name="description" value="<%= editProduct.description %>"><br><br>
+
+                    <label>Cost Price</label><br>
+                    <input type="number" step="0.01" name="cost_price" value="<%= editProduct.cost_price %>"><br><br>
+
+                    <label>Selling Price</label><br>
+                    <input type="number" step="0.01" name="selling_price" value="<%= editProduct.selling_price %>"><br><br>
+
+                    <label>Quantity Available</label><br>
+                    <input type="number" name="quantity_available" value="<%= editProduct.quantity_available %>"><br><br>
+
+                    <label>Reorder Level</label><br>
+                    <input type="number" name="reorder_level" value="<%= editProduct.reorder_level %>"><br><br>
+
+                    <label>Status</label><br>
+                    <select name="status">
+                        <option value="Active" <%= editProduct.status === 'Active' ? 'selected' : '' %>>Active</option>
+                        <option value="Inactive" <%= editProduct.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+                    </select><br><br>
+
+                    <button type="submit">Update Product</button>
+                </form>
+
+            <% } else { %>
+                <p>Select a product from the Products List and click Edit.</p>
+            <% } %>
+        </div>
+
+        <!-- DEFAULT -->
+        <div id="default" class="section">
+            <h2>Welcome to the Products Page</h2>
+            <p>Select a feature above to get started.</p>
+        </div>
+
+    </div>
+
+</main>
+</div>
+
+<script>
+window.onload = function () {
+    const editing = "<%= editProduct ? 'yes' : 'no' %>";
+
+    if (editing === "yes") {
+        showSection('edit');
+    } else {
+        showSection('default');
+    }
+};
+
+function showSection(sectionId) {
+    let sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+        section.style.display = 'none';
+    });
+
+    document.getElementById(sectionId).style.display = 'block';
+}
+</script>
+
+<script src="public/js/products.js"></script>
+<script src="/js/sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+
+    <link rel="stylesheet" href="/css/category.css">
+    <link rel="stylesheet" href="/css/sidebar.css">
+</head>
+<body>
+
+<%- include('partials/managerSidebar') %>
+
+<div class="page-content">
+<header class="header">
+    <div class="upper1">
+        <h1>Categories</h1>
+    </div>
+
+    <div class="upper2">
+        <input type="search"
+               id="search"
+               placeholder="Search categories...">
+
+        <button>🔍</button>
+    </div>
+</header>
+
+<main >
+
+    <div class="feature-buttons">
+        <button onclick="showSection('create')">CREATE</button>
+        <button onclick="showSection('edit')">EDIT / UPDATE</button>
+        <button onclick="showSection('view')">VIEW CATEGORIES</button>
+    </div>
+
+<div class="features">
+
+    <!-- CREATE -->
+
+    <div id="create" class="section">
+
+        <h2>Create Category</h2>
+
+        <form action="/categories/create"
+              method="POST">
+
+            <label>Category Name:</label><br>
+            <input type="text"
+                   name="category_name"
+                   required><br><br>
+
+            <label>Description:</label><br>
+            <input type="text"
+                   name="description"><br><br>
+
+            <label>Status:</label><br>
+
+            <select name="status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select><br><br>
+
+            <button type="submit">
+                Create Category
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- VIEW -->
+
+    <div id="view" class="section">
+
+        <h2>Categories List</h2>
+
+        <table border="1">
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <% categories.forEach(category => { %>
+
+            <tr>
+
+                <td><%= category.category_id %></td>
+
+                <td><%= category.category_name %></td>
+
+                <td><%= category.description %></td>
+
+                <td><%= category.status %></td>
+
+                <td>
+                    <a href="/categories/edit/<%= category.category_id %>">
+                        Edit
+                    </a>
+                </td>
+
+                <td>
+
+                    <form action="/categories/delete/<%= category.category_id %>"
+                          method="POST">
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- EDIT -->
+<!-- EDIT -->
+
+<div id="edit" class="section">
+
+    <h2>Edit Category</h2>
+
+    <% if (editCategory) { %>
+
+        <form action="/categories/update/<%= editCategory.category_id %>" method="POST">
+
+            <label>Category ID:</label><br>
+            <input
+                type="text"
+                value="<%= editCategory.category_id %>"
+                readonly
+            ><br><br>
+
+            <label>Category Name:</label><br>
+            <input
+                type="text"
+                name="category_name"
+                value="<%= editCategory.category_name %>"
+                required
+            ><br><br>
+
+            <label>Description:</label><br>
+            <input
+                type="text"
+                name="description"
+                value="<%= editCategory.description %>"
+            ><br><br>
+
+            <label>Status:</label><br>
+            <select name="status">
+                <option value="Active" <%= editCategory.status === 'Active' ? 'selected' : '' %>>
+                    Active
+                </option>
+                <option value="Inactive" <%= editCategory.status === 'Inactive' ? 'selected' : '' %>>
+                    Inactive
+                </option>
+            </select><br><br>
+
+            <button type="submit">Update Category</button>
+
+        </form>
+
+    <% } else { %>
+
+        <p>Select a category from the table and click Edit.</p>
+
+    <% } %>
+
+</div>
+
+
+    <!-- DEFAULT -->
+
+    <div id="default" class="section">
+
+        <h2>Welcome to Categories</h2>
+
+        <p>Select a feature above to continue.</p>
+
+    </div>
+
+</div>
+
+</main>
+
+</div> 
+
+<script>
+
+window.onload = function () {
+
+    showSection('default');
+
+}
+
+function showSection(sectionId){
+
+    let sections =
+        document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+
+        section.style.display = 'none';
+
+    });
+
+    document.getElementById(sectionId)
+            .style.display = 'block';
+}
+
+</script>
+<script src="/js/sidebar.js"></script>
+</body>
+</html>
+

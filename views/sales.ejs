@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales</title>
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/sales.css">
+</head>
+<body>
+
+    <%- include("partials/salesSidebar") %>
+
+    <main class="sales-container">
+
+        <header class="sales-header">
+            <div>
+                <h1>Sales Page</h1>
+                <p>Process Customer Sales</p>
+            </div>
+
+            <input type="search" id="searchProduct" placeholder="Search product...">
+        </header>
+
+        <section class="sales-layout">
+
+            <div class="products-box">
+                <h2>Available Products</h2>
+
+                <p>Total products: <%= products.length %></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Price (UGX)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (products.length === 0) { %>
+                            <tr>
+                                <td colspan="4">No products found.</td>
+                            </tr>
+                        <% } else { %>
+                            <% products.forEach(function(product) { %>
+                                <tr>
+                                    <td><%= product.product_name %></td>
+                                    <td><%= product.quantity_available %></td>
+                                    <td><%= product.selling_price %></td>
+                                    <td>
+                                        <button
+                                            type="button"
+                                            class="add-btn"
+                                            data-id="<%= product.product_id %>"
+                                            data-name="<%= product.product_name %>"
+                                            data-price="<%= product.selling_price %>"
+                                            data-stock="<%= product.quantity_available %>">
+                                            Add
+                                        </button>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-box">
+                <h2>Customer Cart</h2>
+
+                <form action="/sales/process" method="POST">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cartBody"></tbody>
+                    </table>
+
+                    <input type="hidden" name="cartData" id="cartData">
+
+                    <div class="payment-box">
+                        <h3>Total: <span id="grandTotal">0</span> UGX</h3>
+
+                        <label>Amount Paid</label>
+                        <input type="number" name="amount_paid" required>
+
+                        <button type="submit" class="process-btn">
+                            Process Sale
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/sales.js"></script>
+    <script src="/js/sidebar.js"></script>
+
+</body>
+</html>

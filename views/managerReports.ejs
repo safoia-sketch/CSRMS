@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Reports</title>
+
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/report.css">
+</head>
+<body>
+
+    <%- include("partials/managerSidebar") %>
+
+    <main class="report-container">
+
+        <header class="report-header">
+            <div>
+                <h1>Manager Reports</h1>
+                <p>Daily sales, inventory, procurement, and cashier balancing reports</p>
+            </div>
+
+            <form action="/manager-reports/pdf" method="POST">
+                <button type="submit" class="download-btn">
+                    Download Report
+                </button>
+            </form>
+        </header>
+
+        <section class="report-cards">
+
+            <div class="report-card">
+                <h3>Total Sales Today</h3>
+                <p>UGX <%= totalSalesToday || 0 %></p>
+            </div>
+
+            <div class="report-card">
+                <h3>Low Stock Products</h3>
+                <p><%= lowStockCount || 0 %></p>
+            </div>
+
+            <div class="report-card">
+                <h3>Out of Stock Products</h3>
+                <p><%= outOfStockCount || 0 %></p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Procurement</h3>
+                <p>UGX <%= totalProcurementValue || 0 %></p>
+            </div>
+
+        </section>
+
+        <!-- DAILY SALES REPORT -->
+        <section class="report-table-section">
+            <h2>Daily Sales Report</h2>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Product Sold</th>
+                        <th>Quantity Sold</th>
+                        <th>Revenue Generated</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (dailySales && dailySales.length > 0) { %>
+                        <% dailySales.forEach(sale => { %>
+                            <tr>
+                                <td><%= sale.product_name %></td>
+                                <td><%= sale.quantity_sold %></td>
+                                <td>UGX <%= sale.revenue_generated %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="3">No sales found for today</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- INVENTORY REPORT -->
+        <section class="report-table-section">
+            <h2>Inventory Report</h2>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Current Stock</th>
+                        <th>Reorder Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (inventoryReport && inventoryReport.length > 0) { %>
+                        <% inventoryReport.forEach(item => { %>
+                            <tr>
+                                <td><%= item.product_name %></td>
+                                <td><%= item.quantity_available %></td>
+                                <td><%= item.reorder_level %></td>
+                                <td>
+                                    <% if (item.quantity_available == 0) { %>
+                                        Out of Stock
+                                    <% } else if (item.quantity_available <= item.reorder_level) { %>
+                                        Low Stock
+                                    <% } else { %>
+                                        In Stock
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4">No inventory data available</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- PROCUREMENT REPORT -->
+        <section class="report-table-section">
+            <h2>Procurement Report</h2>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Product Procured</th>
+                        <th>Supplier</th>
+                        <th>Quantity Received</th>
+                        <th>Cost Price</th>
+                        <th>Date Received</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (procurementReport && procurementReport.length > 0) { %>
+                        <% procurementReport.forEach(procurement => { %>
+                            <tr>
+                                <td><%= procurement.product_name %></td>
+                                <td><%= procurement.supplier_name %></td>
+                                <td><%= procurement.quantity_received %></td>
+                                <td>UGX <%= procurement.cost_price %></td>
+                                <td><%= procurement.date_received ? procurement.date_received.toDateString() : "" %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5">No procurement data available</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- CASHIER BALANCING REPORT -->
+        <section class="report-table-section">
+            <h2>Cashier Balancing Report</h2>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Cashier</th>
+                        <th>Cashier Sales</th>
+                        <th>Collected Cash</th>
+                        <th>Variance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (cashierReport && cashierReport.length > 0) { %>
+                        <% cashierReport.forEach(cashier => { %>
+                            <tr>
+                                <td><%= cashier.cashier_name %></td>
+                                <td>UGX <%= cashier.cashier_sales %></td>
+                                <td>UGX <%= cashier.collected_cash %></td>
+                                <td>UGX <%= cashier.variance %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4">No cashier balancing data available</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+    <form action="/manager-reports/pdf" method="POST">
+    <button type="submit" class="download-btn">
+        Download Report
+    </button>
+</form>
+
+    <script src="/js/sidebar.js"></script>
+</body>
+</html>

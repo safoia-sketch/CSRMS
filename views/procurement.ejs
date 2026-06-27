@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurement Management</title>
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/procurement.css">
+</head>
+<body>
+<%- include('partials/managerSidebar') %>
+<div class="page-content">
+<header class="header">
+
+    <div class="upper1">
+        <h1>Procurement Management</h1>
+    </div>
+
+    <div class="upper2">
+        <input type="search"
+               placeholder="Search procurement...">
+
+        <button>🔍</button>
+    </div>
+
+</header>
+
+<main>
+
+<div class="feature-buttons">
+
+    <button onclick="showSection('record')">
+        RECORD PROCUREMENT
+    </button>
+
+    <button onclick="showSection('view')">
+        VIEW RECORDS
+    </button>
+
+</div>
+
+<div class="features">
+
+    <!-- RECORD -->
+
+    <div id="record" class="section">
+
+        <h2>Record Procurement</h2>
+
+        <form action="/procurements/create"
+              method="POST">
+
+            <label>Product</label><br>
+
+            <select name="product_id">
+
+                <% products.forEach(product => { %>
+
+                <option value="<%= product.product_id %>">
+
+                    <%= product.product_name %>
+
+                </option>
+
+                <% }) %>
+
+            </select><br><br>
+
+            <label>Supplier Name</label><br>
+
+            <input type="text"
+                   name="supplier_name"><br><br>
+
+            <label>Quantity Received</label><br>
+
+            <input type="number"
+                   name="quantity_received"><br><br>
+
+            <label>Cost Price</label><br>
+
+            <input type="number"
+                   step="0.01"
+                   name="cost_price"><br><br>
+
+            <label>Branch</label><br>
+
+            <input type="text"
+                   name="branch"><br><br>
+
+            <label>Date Received</label><br>
+
+            <input type="date"
+                   name="date_received"><br><br>
+
+            <button type="submit">
+                Record Procurement
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- VIEW -->
+
+    <div id="view" class="section">
+
+        <h2>Procurement Records</h2>
+
+        <table border="1">
+
+            <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Supplier</th>
+                <th>Quantity</th>
+                <th>Cost Price</th>
+                <th>Branch</th>
+                <th>Date</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <% procurements.forEach(procurement => { %>
+
+            <tr>
+
+                <td><%= procurement.procurement_id %></td>
+
+                <td><%= procurement.product_name %></td>
+
+                <td><%= procurement.supplier_name %></td>
+
+                <td><%= procurement.quantity_received %></td>
+
+                <td><%= procurement.cost_price %></td>
+
+                <td><%= procurement.branch %></td>
+
+                <td><%= procurement.date_received %></td>
+
+            </tr>
+
+            <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- DEFAULT -->
+
+    <div id="default" class="section">
+
+        <h2>Procurement Summary</h2>
+
+        <div class="Cards">
+
+            <div class="card">
+                <h3>Total Procurements</h3>
+                <p><%= totalProcurements %></p>
+            </div>
+
+            <div class="card">
+                <h3>Total Quantity Procured</h3>
+                <p><%= totalQuantity %></p>
+            </div>
+
+            <div class="card">
+                <h3>Total Procurement Cost</h3>
+                <p><%= totalCost %></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+</div>
+
+<script>
+
+window.onload = function(){
+
+    showSection('default');
+
+}
+
+function showSection(sectionId){
+
+    let sections =
+        document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+
+        section.style.display='none';
+
+    });
+
+    document.getElementById(sectionId)
+            .style.display='block';
+}
+
+</script>
+<script src="/js/sidebar.js"></script>
+</body>
+</html>
+
