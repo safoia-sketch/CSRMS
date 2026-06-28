@@ -18,7 +18,7 @@ router.get(
 );
 
 router.post(
-    "/update-stock",
+    "/adjust",
     isAuthenticated,
     allowRoles("manager"),
     editStock

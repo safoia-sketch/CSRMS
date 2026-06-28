@@ -1,5 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Receipt</title>
+    <link rel="stylesheet" href="/css/sales.css">
+</head>
+<body>
+
+<div class="receipt-container">
+
+    <h1>CSRMS Receipt</h1>
+
+    <p><strong>Cashier:</strong> <%= receipt.cashier %></p>
+    <p><strong>Date:</strong> <%= receipt.date.toLocaleString() %></p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% receipt.items.forEach(item => { %>
+                <tr>
+                    <td><%= item.product_name %></td>
+                    <td><%= item.quantity %></td>
+                    <td>UGX <%= item.unit_price %></td>
+                    <td>UGX <%= item.total_amount %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <h3>Grand Total: UGX <%= receipt.grandTotal %></h3>
+    <h3>Amount Paid: UGX <%= receipt.amount_paid %></h3>
+    <h3>Change: UGX <%= receipt.change %></h3>
+
+    <button onclick="window.print()">Print Receipt</button>
+
+    <a href="/sales">Back to Sales</a>
+
+</div>
+
+</body>
+</html>
 
 
 
-
- <link rel="stylesheet" href="/css/sidebar.css">
+ 

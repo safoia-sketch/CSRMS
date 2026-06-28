@@ -23,9 +23,12 @@ export const showInventoryPage = async (req, res) => {
 
 export const editStock = async (req, res) => {
   try {
-    const { product_id, quantity_available } = req.body;
+    const { product_id, current_quantity, adjustment_quantity } = req.body;
 
-    await updateStockQuantity(product_id, quantity_available);
+    const newQuantity =
+      Number(current_quantity) + Number(adjustment_quantity);
+
+    await updateStockQuantity(product_id, newQuantity);
 
     res.redirect('/inventory');
   } catch (error) {

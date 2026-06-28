@@ -21,6 +21,7 @@ import salesRoutes from "./routes/salesRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
 import managerReportRoutes from "./routes/managerReportRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import cashierBalancingRoutes from "./routes/cashierBalancingRoutes.js";
 /////////////////////////////////
 // setting up the server
 const app = express();
@@ -82,6 +83,7 @@ app.use('/sales-dashboard', salesDashboardRoutes);
 app.use(reportRoutes);
 app.use(userRoutes);
 app.use(managerReportRoutes);
+app.use(cashierBalancingRoutes);
 /////////////////////////////////////////
 
 app.get('/fix-products-table', async (req, res) => {

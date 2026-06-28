@@ -17,7 +17,7 @@ router.get(
 );
 
 router.post(
-    "/add",
+    "/create",
     isAuthenticated,
     allowRoles("manager"),
     addProcurement

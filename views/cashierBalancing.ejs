@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier Balancing</title>
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/cashierBalancing.css">
+</head>
+<body>
+
+    <%- include("partials/managerSidebar") %>
+
+    <main class="container">
+
+        <header class="page-header">
+            <div>
+                <h1>Cashier Balancing</h1>
+                <p>Verify cashier sales and cash collected</p>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>Check Cashier Sales</h2>
+
+            <form action="/cashier-balancing/check" method="POST" class="form-grid">
+
+                <div class="form-group">
+                    <label>Cashier</label>
+                    <select name="cashier_id" required>
+                        <option value="">Select Cashier</option>
+
+                        <% cashiers.forEach(cashier => { %>
+                            <option 
+                                value="<%= cashier.user_id %>"
+                                <%= selectedCashier == cashier.user_id ? "selected" : "" %>
+                            >
+                                <%= cashier.full_name %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input 
+                        type="date" 
+                        name="balance_date" 
+                        value="<%= selectedDate || '' %>"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn primary">Check Sales</button>
+            </form>
+        </section>
+
+        <% if (totalSales !== null) { %>
+            <section class="card">
+                <h2>Approve Daily Closing</h2>
+
+                <form action="/cashier-balancing/approve" method="POST" class="form-grid">
+
+                    <input type="hidden" name="cashier_id" value="<%= selectedCashier %>">
+                    <input type="hidden" name="total_sales" value="<%= totalSales %>">
+
+                    <div class="form-group">
+                        <label>Total Sales</label>
+                        <input 
+                            type="number" 
+                            value="<%= totalSales %>" 
+                            readonly
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cash Collected</label>
+                        <input 
+                            type="number" 
+                            step="0.01"
+                            name="cash_collected"
+                            placeholder="Enter cash collected"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn success">Approve Balance</button>
+                </form>
+            </section>
+        <% } %>
+
+        <section class="card">
+            <h2>Balancing History</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cashier</th>
+                            <th>Total Sales</th>
+                            <th>Cash Collected</th>
+                            <th>Variance</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (balances.length > 0) { %>
+                            <% balances.forEach(balance => { %>
+                                <tr>
+                                    <td><%= balance.cashier_name %></td>
+                                    <td><%= balance.total_sales %></td>
+                                    <td><%= balance.cash_collected %></td>
+                                    <td><%= balance.variance %></td>
+                                    <td><%= balance.status %></td>
+                                    <td>
+                                        <%= new Date(balance.balance_date).toLocaleDateString() %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6">No cashier balancing records found.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+<script src="/js/sidebar.js"></script>
+</body>
+</html>

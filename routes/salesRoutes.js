@@ -18,7 +18,7 @@ router.get(
 );
 
 router.post(
-    "/sales/add",
+    "/sales/process",
     isAuthenticated,
     allowRoles("sales_agent"),
     processSale
