@@ -30,7 +30,7 @@ body {
 
 .sales-header p {
     margin: 6px 0 0;
-    color: #666;
+    color: #2563eb;
 }
 
 .sales-header input {
@@ -77,14 +77,14 @@ td {
 button {
     border: none;
     padding: 8px 12px;
-    background: #333;
+    background:#2563eb;
     color: white;
     border-radius: 6px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #555;
+    background:#2563eb;
 }
 
 .payment-box {
@@ -103,7 +103,7 @@ button:hover {
 .process-btn {
     width: 100%;
     padding: 12px;
-    background: #111827;
+    background: #2563eb;
 }
 
 /* Tablet */

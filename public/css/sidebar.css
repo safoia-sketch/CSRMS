@@ -1,6 +1,6 @@
-/* =========================
-   SIDEBAR ONLY
-========================= */
+*{
+    font-family: Arial, sans-serif;
+}
 
 #menu-button {
     position: fixed;

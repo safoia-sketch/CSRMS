@@ -9,11 +9,7 @@
 </head>
 <body>
      
-    <% if (typeof role !== "undefined" && role === "Director") { %>
-        <%- include("partials/directorSidebar") %>
-    <% } else if (typeof role !== "undefined" && role === "Manager") { %>
-        <%- include("partials/directorSidebar") %>
-    <% } %>
+    <%- include("partials/directorSidebar")-%>
 
     <main class="report-container">
 

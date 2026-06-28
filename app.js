@@ -86,34 +86,34 @@ app.use(managerReportRoutes);
 app.use(cashierBalancingRoutes);
 /////////////////////////////////////////
 
-app.get('/fix-products-table', async (req, res) => {
-    try {
-        await pool.query(`
-            ALTER TABLE products
-            ADD COLUMN quantity_available INTEGER DEFAULT 0
-        `);
+// app.get('/fix-products-table', async (req, res) => {
+//     try {
+//         await pool.query(`
+//             ALTER TABLE products
+//             ADD COLUMN quantity_available INTEGER DEFAULT 0
+//         `);
 
-        res.send('quantity_available column added successfully');
-    } catch (error) {
-        res.send('Error: ' + error.message);
-    }
-});
+//         res.send('quantity_available column added successfully');
+//     } catch (error) {
+//         res.send('Error: ' + error.message);
+//     }
+// });
 
-app.get("/hash-passwords", async (req, res) => {
-    try {
-        const password = "123456";
-        const hashedPassword = await bcrypt.hash(password, 10);
+// app.get("/hash-passwords", async (req, res) => {
+//     try {
+//         const password = "123456";
+//         const hashedPassword = await bcrypt.hash(password, 10);
 
-        await pool.query(
-            "UPDATE users SET password = $1",
-            [hashedPassword]
-        );
+//         await pool.query(
+//             "UPDATE users SET password = $1",
+//             [hashedPassword]
+//         );
 
-        res.send("All user passwords updated to hashed password: 123456");
-    } catch (error) {
-        res.send("Error: " + error.message);
-    }
-});
+//         res.send("All user passwords updated to hashed password: 123456");
+//     } catch (error) {
+//         res.send("Error: " + error.message);
+//     }
+// });
 
 
 
